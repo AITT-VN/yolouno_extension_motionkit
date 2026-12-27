@@ -246,6 +246,6 @@ Blockly.Python['motionkit_servo360_write'] = function (block) {
   Blockly.Python.definitions_['import_motion_kit_motor'] = 'from motion_kit import *';
   var value_output = Blockly.Python.valueToCode(block, 'speed', Blockly.Python.ORDER_ATOMIC);
   var dropdown_pin = block.getFieldValue('pin');
-  var code = "mk.set_servo("+ dropdown_pin + "," + value_output + ")\n";
+  var code = "mk.spin("+ dropdown_pin + "," + value_output + ")\n";
   return code;
 };
