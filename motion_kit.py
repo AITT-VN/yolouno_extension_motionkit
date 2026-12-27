@@ -68,9 +68,16 @@ class MotionKit():
         self._write_8(MK_REG_MOTOR_BRAKE, motors)
 
     def set_servo(self, index, angle):
-        angle = int(angle*180/180)
+        # keep in 0-180: a negative value would wrap to a large 16-bit number
+        angle = max(0, min(180, int(angle)))
         self._write_16(MK_REG_SERVOS[index], angle)
         self.motion_servos_pos[index] = angle
+
+    def spin(self, index, speed):
+        # 360 servo: speed -100..100, 0 = stop (90 degrees, 1500us)
+        # same direction as Pins.servo360_write()
+        speed = max(-100, min(100, speed))
+        self.set_servo(index, round(90 - speed * 0.9))
 
     def set_servo_position(self, pin, next_position, speed=70):        
         if speed < 0:
